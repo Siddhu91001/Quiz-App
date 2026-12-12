@@ -1,0 +1,374 @@
+/* QuizMaster: exam answer-sheet theme */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;700&display=swap");
+
+:root {
+    --desk: #1e2a5a;
+    --paper: #fbfcff;
+    --ink: #17203d;
+    --muted: #5d6785;
+    --line: #d8ddec;
+    --pen: #3149d8;
+    --right: #137a4b;
+    --right-bg: #e4f6ec;
+    --bad: #c4333f;
+    --bad-bg: #fdecee;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 32px 16px;
+    font-family: "Figtree", system-ui, sans-serif;
+    line-height: 1.6;
+    color: var(--ink);
+    /* faint grid, like graph paper */
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+        var(--desk);
+}
+
+.exam-wrapper {
+    width: 100%;
+    max-width: 640px;
+}
+
+h1,
+h2,
+h3 {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    line-height: 1.25;
+}
+
+/* ---------- Header ---------- */
+.header {
+    text-align: center;
+    color: #fff;
+    margin-bottom: 24px;
+    animation: dropIn 0.6s ease both;
+}
+
+.header h1 {
+    font-size: clamp(2.2rem, 8vw, 3.2rem);
+    font-weight: 800;
+}
+
+.header p {
+    color: #c5cdf0;
+}
+
+/* ---------- Cards ---------- */
+.card {
+    background: var(--paper);
+    border-radius: 18px;
+    padding: clamp(20px, 5vw, 38px);
+    box-shadow: 0 24px 60px rgba(5, 10, 35, 0.45);
+    animation: cardIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* ---------- Instructions ---------- */
+.instruction-list {
+    margin: 20px 0 28px;
+}
+
+.instruction-list p {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    animation: slideIn 0.4s ease both;
+}
+
+.instruction-list p:nth-child(1) { animation-delay: 0.10s; }
+.instruction-list p:nth-child(2) { animation-delay: 0.17s; }
+.instruction-list p:nth-child(3) { animation-delay: 0.24s; }
+.instruction-list p:nth-child(4) { animation-delay: 0.31s; }
+.instruction-list p:nth-child(5) { animation-delay: 0.38s; }
+.instruction-list p:nth-child(6) { animation-delay: 0.45s; }
+
+/* ---------- Buttons ---------- */
+.primary-btn {
+    font: 700 1rem "Figtree", system-ui, sans-serif;
+    color: #fff;
+    background: var(--pen);
+    border: none;
+    border-radius: 10px;
+    padding: 13px 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #1f2f96;
+    transition: transform 0.15s, box-shadow 0.15s, opacity 0.2s;
+}
+
+.primary-btn:hover:enabled {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #1f2f96;
+}
+
+.primary-btn:active:enabled {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #1f2f96;
+}
+
+.primary-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+#startBtn,
+#restartBtn {
+    display: block;
+    width: 100%;
+}
+
+button:focus-visible {
+    outline: 3px solid #f5b52e;
+    outline-offset: 3px;
+}
+
+/* ---------- Quiz top ---------- */
+.quiz-top,
+.quiz-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#question-number,
+#answered-count {
+    font-weight: 700;
+    color: var(--muted);
+}
+
+#timer {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    padding: 6px 14px;
+    border-radius: 99px;
+    background: #fff0f0;
+    color: #e74c3c;
+}
+
+/* Pulses in the last minute (your JS sets color: red) */
+#timer[style*="color: red"] {
+    animation: pulse 1s ease-in-out infinite;
+}
+
+.progress-container {
+    height: 8px;
+    margin: 16px 0 28px;
+    background: var(--line);
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+#progress-bar {
+    height: 100%;
+    width: 0;
+    background: var(--pen);
+    border-radius: 99px;
+    transition: width 0.5s ease;
+}
+
+#quest {
+    font-size: clamp(1.3rem, 4.5vw, 1.7rem);
+    margin-bottom: 22px;
+}
+
+/* Replays for every new question */
+#questions-container:has(.btn:enabled) #quest {
+    animation: slideIn 0.4s ease both;
+}
+
+/* ---------- Options with answer-sheet bubbles ---------- */
+.options {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 28px;
+    counter-reset: option;
+}
+
+.btn {
+    counter-increment: option;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    text-align: left;
+    font: 500 1rem "Figtree", system-ui, sans-serif;
+    color: var(--ink);
+    background: #fff;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    padding: 13px 16px;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.3s, transform 0.2s, opacity 0.3s;
+}
+
+.btn::before {
+    content: counter(option, upper-alpha);
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 2px solid var(--pen);
+    border-radius: 50%;
+    color: var(--pen);
+    font-weight: 700;
+    transition: background-color 0.25s, color 0.25s;
+}
+
+.btn:enabled {
+    animation: slideIn 0.35s ease backwards;
+}
+
+.btn:nth-child(2):enabled { animation-delay: 0.07s; }
+.btn:nth-child(3):enabled { animation-delay: 0.14s; }
+.btn:nth-child(4):enabled { animation-delay: 0.21s; }
+
+.btn:hover:enabled {
+    border-color: var(--pen);
+    transform: translateX(6px);
+}
+
+.btn:hover:enabled::before {
+    background: var(--pen);
+    color: #fff;
+}
+
+.btn:disabled {
+    cursor: default;
+}
+
+.btn:disabled:not(.correct):not(.wrong) {
+    opacity: 0.5;
+}
+
+.btn.correct {
+    background: var(--right-bg);
+    border-color: var(--right);
+    animation: pop 0.45s ease;
+}
+
+.btn.correct::before {
+    content: "✓";
+    background: var(--right);
+    border-color: var(--right);
+    color: #fff;
+}
+
+.btn.wrong {
+    background: var(--bad-bg);
+    border-color: var(--bad);
+    animation: shake 0.45s ease;
+}
+
+.btn.wrong::before {
+    content: "✕";
+    background: var(--bad);
+    border-color: var(--bad);
+    color: #fff;
+}
+
+/* ---------- Results ---------- */
+#result-container {
+    text-align: center;
+}
+
+/* score appears like a marker's circled mark */
+#result {
+    display: inline-block;
+    margin: 22px 0 14px;
+    padding: 14px 34px;
+    font-size: clamp(2.2rem, 9vw, 3.4rem);
+    color: var(--bad);
+    border: 4px solid var(--bad);
+    border-radius: 50%;
+    animation: stamp 0.6s 0.3s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+#result-message {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.result-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 24px 0 30px;
+}
+
+.result-box {
+    padding: 14px 6px;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    color: var(--muted);
+    animation: cardIn 0.4s ease both;
+}
+
+.result-box h3 {
+    font-size: clamp(1.2rem, 5vw, 1.7rem);
+    color: var(--ink);
+}
+
+.result-box:nth-child(1) { animation-delay: 0.6s; }
+.result-box:nth-child(2) { animation-delay: 0.72s; }
+.result-box:nth-child(3) { animation-delay: 0.84s; }
+
+.result-box:nth-child(1) h3 { color: var(--right); }
+.result-box:nth-child(2) h3 { color: var(--bad); }
+
+/* ---------- Animations ---------- */
+@keyframes dropIn {
+    from { opacity: 0; transform: translateY(-20px); }
+}
+
+@keyframes cardIn {
+    from { opacity: 0; transform: translateY(24px) scale(0.97); }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-18px); }
+}
+
+@keyframes pop {
+    50% { transform: scale(1.04); }
+}
+
+@keyframes shake {
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.1); }
+}
+
+@keyframes stamp {
+    from { opacity: 0; transform: scale(2.2) rotate(-20deg); }
+    to { opacity: 1; transform: scale(1) rotate(-6deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    #result {
+        transform: rotate(-6deg);
+    }
+}

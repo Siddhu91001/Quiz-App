@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Quiz Application</title>
+    <link rel="stylesheet" href="./Quiz.css">
+</head>
+
+<body>
+
+    <div class="exam-wrapper">
+
+        <!-- Header -->
+        <header class="header">
+            <h1>QuizMaster</h1>
+            <p>Challenge yourself and test your knowledge!</p>
+        </header>
+
+        <!-- Instructions -->
+        <div id="instructions-container" class="card">
+
+            <h2>📋 Examination Instructions</h2>
+
+            <div class="instruction-list">
+                <p>✓ Every correct answer gives you <strong>+2 marks</strong>.</p>
+                <p>✓ Every wrong answer deducts <strong>-1 mark</strong>.</p>
+                <p>✓ Total examination duration is <strong>10 minutes</strong>.</p>
+                <p>✓ You can select only one answer per question.</p>
+                <p>✓ You cannot change your answer once selected.</p>
+                <p>✓ Your examination will automatically submit when time expires.</p>
+            </div>
+
+            <button id="startBtn" class="primary-btn">
+                Start Examination →
+            </button>
+
+        </div>
+
+
+        <!-- Questions -->
+        <div id="questions-container" class="card">
+
+            <div class="quiz-top">
+
+                <span id="question-number">Question 1 / 3</span>
+
+                <span id="timer">⏱ 10:00</span>
+
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div id="progress-bar"></div>
+            </div>
+
+            <h2 id="quest">Question?</h2>
+
+            <div class="options">
+
+                <button class="btn"></button>
+                <button class="btn"></button>
+                <button class="btn"></button>
+                <button class="btn"></button>
+
+            </div>
+
+            <div class="quiz-bottom">
+
+                <span id="answered-count">Answered: 0</span>
+
+                <button id="nextBtn" class="primary-btn" disabled>
+                    Next Question →
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Results -->
+        <div id="result-container" class="card">
+
+            <h2>🏆 Examination Completed!</h2>
+
+            <h1 id="result">0 / 0</h1>
+
+            <p id="result-message"></p>
+
+            <div class="result-details">
+
+                <div class="result-box">
+                    <h3 id="correct-count">0</h3>
+                    <p>Correct</p>
+                </div>
+
+                <div class="result-box">
+                    <h3 id="wrong-count">0</h3>
+                    <p>Wrong</p>
+                </div>
+
+                <div class="result-box">
+                    <h3 id="percentage">0%</h3>
+                    <p>Percentage</p>
+                </div>
+
+            </div>
+
+            <button id="restartBtn" class="primary-btn">
+                🔄 Restart Quiz
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="./Quiz.js"></script>
+
+</body>
+
+</html>
